@@ -1,7 +1,7 @@
 
 # Cahier des charges pour la gestion des individus dans GeoNature
 
-> Contexte : Projet européen Cross-DBio
+> *Contexte : Projet européen Cross-DBio
 > Autrice : Cynthia Borot - Parc National de la Vanoise*
 
 - [Cahier des charges général : Solution de suivi et de gestion d’individus et d'échantillons](../../cahier-des-charges/Cross-DBio-CDC_individus-echantillons.md#cahier-des-charges-pour-une-solution-de-suivi-et-gestion-dindividus-et-gestion-déchantillons)
@@ -29,7 +29,6 @@
     - [Observations occasionnelles humaines de type capture](#observations-occasionnelles-humaines-de-type-capture)
     - [Observations non humaines](#observations-non-humaines)
     - [Modèle de données complet](#modèle-de-données-complet)
-
 
 ## Architecture
 

@@ -154,37 +154,12 @@ Table : bib_laboratories
 
 ## Ajout d'une analyse
 
-```plantuml
-!include diagrams/diagramme-simple_ajout-analyse.uml 
-```
+*Diagramme simplifié pour l'ajout d'une analyse à un échantillon* :
+
+![Diagramme de séquence pour l'ajout d'une analyse](./diagrams/diagramme-simple_ajout-analyse.svg)
 
 ## Modification d'une analyse
 
-```plantuml
-!include diagrams/diagramme-simple_modif-analyse.uml 
-```
+*Diagramme simplifié pour la modification de l'analyse d'un échantillon* :
 
-Exemple pour schéma bdd
-
-```plantuml
-@startuml
-hide circle
-skinparam linetype ortho
-
-entity "Client" as client {
-  *id_client : int <<PK>>
-  --
-  *nom : varchar
-  prenom : varchar
-}
-
-entity "Commande" as commande {
-  *id_commande : int <<PK>>
-  --
-  *date_commande : date
-  *id_client : int <<FK>>
-}
-
-client ||--o{ commande
-@enduml
-```
+![Diagramme de séquence pour la modification d'une analyse](./diagrams/diagramme-simple_modif-analyse.svg)
