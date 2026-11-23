@@ -3,6 +3,9 @@
 > *Contexte : Projet européen Cross-DBio
 > Autrice : Cynthia Borot - Parc National de la Vanoise*
 
+> [!CAUTION]
+> Travail en cours
+
 - [Cahier des charges général : Solution de suivi et de gestion d’individus et d'échantillons](../../cahier-des-charges/Cross-DBio-CDC_individus-echantillons.md#cahier-des-charges-pour-une-solution-de-suivi-et-gestion-dindividus-et-gestion-déchantillons)
   - [Contexte et besoin](./../cahier-des-charges/Cross-DBio-CDC_individus-echantillons.md#contexte-et-besoin)
   - [Objectifs](./../cahier-des-charges/Cross-DBio-CDC_individus-echantillons.md#objectifs)
