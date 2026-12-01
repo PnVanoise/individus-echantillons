@@ -33,11 +33,10 @@
       - [MCD de gestion des échantillons](#mcd-de-gestion-des-échantillons)
   - [Mise en relation avec le besoin initial](#mise-en-relation-avec-le-besoin-initial)
     - [Données de capture](#données-de-capture)
-    - [Données de prélèvements d’échantillons](#données-de-prélèvements-déchantillons)
     - [Données sur les individus](#données-sur-les-individus)
     - [Données de marquages](#données-de-marquages)
     - [Données sur les émetteurs/balises](#données-sur-les-émetteursbalises)
-    - [Données de biométrie](#données-de-biométrie)
+    - [Données de prélèvements d’échantillons](#données-de-prélèvements-déchantillons)
     - [Données sur les résultats d'analyses d'échantillons effectuées en laboratoire](#données-sur-les-résultats-danalyses-déchantillons-effectuées-en-laboratoire)
     - [Données d'observations humaines d'individus marqués](#données-dobservations-humaines-dindividus-marqués)
     - [Données d'observations via émetteur](#données-dobservations-via-émetteur)
@@ -231,23 +230,23 @@ Pour comprendre comment ont été implémentés ces champs en BDD, cf le tableau
 
 La liste suivante pourra évoluer dans le temps.
 
-Sérologie :
+**Sérologie** :
 
 - Virus recherchés :
   - Nom du virus (nomenclature)
   - Résultat
   
-Tests de gestation :
+**Tests de gestation** :
 
 - Type de dosage (nomenclature)
 - Valeurs
 
-Génétique :
+**Génétique** :
 
 - Données relatives à l’empreinte génétique
 - Informations de filiation
 
-Autopsie :
+**Autopsie** :
 
 - Date mort présumée
 - Etat cadavre (nomenclature)
@@ -323,13 +322,13 @@ Le modèle de données, ci-dessous, ne reprends pas l'ensemble du modèle de Geo
 
 *Schéma complet du MCD de gestion des individus* :
 
-![Schéma complet du MCD de gestion des individus](./images/mcd_individus.png)
+![Schéma complet du MCD de gestion des individus](./gestion-individus/images/mcd_individus.png)
 
 #### MCD de gestion des échantillons
 
 *Schéma complet du MCD de gestion des échantillons* :
 
-![Schéma complet du MCD de gestion des échantillons](./images/mcd_echantillons.png)
+![Schéma complet du MCD de gestion des échantillons](./gestion-echantillons/images/mcd_echantillons.png)
 
 ## Mise en relation avec le besoin initial
 
@@ -352,16 +351,10 @@ Via les tableaux de correspondance suivant, nous validons que l'ensemble des don
 | Anesthésie injection : Heure, localisation, nom produit, posologie | pr_occtax.cor_counting_occtax | additional_data | `{[...],"anesthesia_injection":"xxx""}` |
 | Anesthésie réactions (x n): Type, unité, valeur | pr_occtax.cor_counting_occtax | additional_data | `{[...],"anesthesia_reaction""xxx"}` |
 | Antidote : Heure injection, produit, posologie | pr_occtax.cor_counting_occtax | additional_data | `{[...],"antidote_injection":"xxx"}` |
+| Biométrie : Date des mesures | pr_occtax.t_releves_occtax | date_min |  |
+| Biométrie : Localisation sur l’animal, mesure, unité de mesure | pr_occtax.cor_counting_occtax | additional_data | `{[...],"measures":"xxx"}` |
 | Commentaires  | pr_occtax.t_releve_occtax | comment | |
 | Individus capturés | pr_occtax.cor_counting_occtax | id_individual | |
-
-### Données de prélèvements d’échantillons
-
-| Donnée initiale | Schéma / table | Champ | Explication |
-| :---- | :---- | :---- | :---- |
-| Type de prélèvement | gn_commons.t_samples | id_nomenclature_sample_type | |
-| Date de prélèvement | pr_occtax_t_releves_occtax | date_min | |
-| Identifiant | gn_commons.t_samples | id_sample | |
 
 ### Données sur les individus
 
@@ -393,13 +386,14 @@ Via les tableaux de correspondance suivant, nous validons que l'ensemble des don
 | Géolocalisation lors de la pose | pr_occtax.t_releves_occtax | geom_local, geom_4326 | Géolocalisation de la première "observation de type capture" associée au déploiement du matériel |
 | Date de retrait | gn_individuals.t_individual_deployments | removal_date |  |
 | Géolocalisation du retrait | pr_occtax.t_releves_occtax | date_min | Géolocalisation de la dernière donnée d'observation |
-  
-### Données de biométrie
+
+### Données de prélèvements d’échantillons
 
 | Donnée initiale | Schéma / table | Champ | Explication |
 | :---- | :---- | :---- | :---- |
-| Date des mesures | pr_occtax.t_releves_occtax | date_min |  |
-| Mesures : Localisation sur l’animal, mesure, unité de mesure | pr_occtax.cor_counting_occtax | additional_data | `{[...],"measures":"xxx"}` |
+| Type de prélèvement | gn_commons.t_samples | id_nomenclature_sample_type | |
+| Date de prélèvement | pr_occtax_t_releves_occtax | date_min | |
+| Identifiant | gn_commons.t_samples | id_sample | |
 
 ### Données sur les résultats d'analyses d'échantillons effectuées en laboratoire
 
@@ -408,11 +402,11 @@ Via les tableaux de correspondance suivant, nous validons que l'ensemble des don
 | Type d’analyse | gn_individuals.t_samples_analysis | id_nomenclature_analysis_type | |
 | Date de réception au laboratoire | gn_individual.t_sample_analysis | sample_receipt_date | |
 | Nom du laboratoire | gn_individuals.bib_laboratories | name | |
-| Référence dues résultats transmis par le laboratoire | gn_individuals.t_sample_analysis | laboratory_analysis_ref | |
+| Référence des résultats transmis par le laboratoire | gn_individuals.t_sample_analysis | laboratory_analysis_ref | |
 | Mode de conservation de l’échantillon | gn_common.t_samples | comment | |
 | Remarques | gn_individuals.t_samples_analysis | comment | |
 
-Les résultats d'analyses à proprement parlé seront stockés dans le champ `additional_data` de la table `gn_individual.t_sample_analysis`.
+Les résultats d'analyses à proprement parlés seront stockés dans le champ `additional_data` de la table `gn_individual.t_sample_analysis` au format JSON.
 
 Exemple de structure du champ pour une analyse de type **Sérologie** :
 
@@ -482,7 +476,7 @@ Exemple de structure du champ pour une analyse de type **Autopsie** :
 | Etat physiologique | pr_occtax.t_occurrences_occtax | id_nomenclature_bio_condition | |
 | Femelle suitée | pr_occtax.t_interaction_occtax | ensemble des champs | |
 | Identifiants d’autres individus marqués observés ensembles | pr_occtax.cor_counting_occtax | id_individual | Les enregistrements de chaque individu feront référence au même id_occurence_occtax |
-| Nombre d’individus du groupe observé (hors marqués) distingués par sexe, classe d’âge et nombre | pr_occtax.t_counticor_counting_occtaxng_occtax | id_nomenclature_life_stage, id_nomenclature_sex, id_nomenclature_type_count | Les enregistrements de chaque groupe feront référence au même id_occurence_occtax |
+| Nombre d’individus du groupe observé (hors marqués) distingués par sexe, classe d’âge et nombre | pr_occtax.cor_counting_occtax | id_nomenclature_life_stage, id_nomenclature_sex, id_nomenclature_type_count | Les enregistrements de chaque groupe feront référence au même id_occurence_occtax |
 | Caractérisation de l’interaction entre 2 individus  | pr_occtax.t_interaction_occtax | ensemble des champs |  |
 | Observations sanitaires : Type observation et valeur  | pr_occtax.cor_counting_occtax | additional_fields | `{[...],"health_observations":{"1":{"type": "xxx","value": "xxx"},"2":{"type": "xxx","value": "xxx"},[...]}}` |
 
