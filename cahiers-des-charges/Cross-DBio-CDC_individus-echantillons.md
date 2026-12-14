@@ -285,7 +285,7 @@ Pour comprendre comment ont été implémentés ces champs en BDD, cf le tableau
   - Type observation (dyspnee, jetage, kerato, toux …)
   - Valeur (nomenclature)
 
-Pour comprendre comment ont été implémentés ces champs en BDD, cf le tableau de correspondance suivant : [Données d'observations humaines d'individus marqués]((#données-dobservations-humaines-dindividus-marqués))
+Pour comprendre comment ont été implémentés ces champs en BDD, cf le tableau de correspondance suivant : [Données d'observations humaines d'individus marqués](#données-dobservations-humaines-dindividus-marqués)
 
 ### Observation via un émetteur GPS
 
@@ -473,7 +473,7 @@ Exemple de structure du champ pour une analyse de type **Autopsie** :
 | :---- | :---- | :---- | :---- |
 | Géolocalisation | pr_occtax.t_releves_occtax | geom_local, geom_4326 | |
 | Identifiant observateur | pr_occtax.t_releves_occtax | observateur_txt | |
-| Etat physiologique | pr_occtax.t_occurrences_occtax | id_nomenclature_bio_condition | |
+| Etat physiologique | pr_occtax.cor_counting_occtax | additional_fields | `{"body_condition":"xxx"}` |
 | Femelle suitée | pr_occtax.t_interaction_occtax | ensemble des champs | |
 | Identifiants d’autres individus marqués observés ensembles | pr_occtax.cor_counting_occtax | id_individual | Les enregistrements de chaque individu feront référence au même id_occurence_occtax |
 | Nombre d’individus du groupe observé (hors marqués) distingués par sexe, classe d’âge et nombre | pr_occtax.cor_counting_occtax | id_nomenclature_life_stage, id_nomenclature_sex, id_nomenclature_type_count | Les enregistrements de chaque groupe feront référence au même id_occurence_occtax |
